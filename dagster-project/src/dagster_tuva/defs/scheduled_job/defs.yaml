@@ -1,0 +1,26 @@
+type: dagster_tuva.components.ScheduledJobComponent
+
+attributes:
+  job_name: core_daily_job
+  cron_schedule: "0 8 * * *"
+  dagster_selection: +tag:"core"
+
+
+--- 
+type: dagster_tuva.components.ScheduledJobComponent
+
+# need to set up a pool to handle concurrency / race conditions.
+attributes:
+  job_name: core_hourly_job
+  cron_schedule: "0 * * * *"
+  dagster_selection: +tag:"core"
+
+
+---
+
+type: dagster_tuva.components.ScheduledJobComponent
+
+attributes:
+  job_name: path_between_two_assets_job
+  cron_schedule: "0 10 * * *"
+  dagster_selection: key:"core/core__stg_clinical_encounter"+ and +key:"ahrq_measures/ahrq_measures__int_pqi_01_num"
